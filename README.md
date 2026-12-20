@@ -1,96 +1,50 @@
-# CineWave iOS
+# Kairo — aplicativo iOS
 
-Aplicativo de entretenimento para iOS em desenvolvimento, construído com React Native, Expo e TypeScript.
+Aplicativo independente de entretenimento para iOS, construído com React Native, Expo e TypeScript.
 
-> **Estado atual:** V1 — estrutura inicial criada. Esta base ainda não representa um serviço de streaming pronto para produção. Backend, autenticação real, fontes de reprodução autorizadas, testes em dispositivos iOS e distribuição ainda estão em desenvolvimento.
+> **Estado:** V0.2 — identidade Kairo e primeira direção visual implementadas no código-fonte. Ainda não é uma versão pronta para produção e não existe IPA validado nesta etapa.
 
-## Objetivo
+## Direção visual aprovada
+- Nome do aplicativo: **Kairo**.
+- Interface escura e cinematográfica.
+- Cabeçalho minimalista com marca e acesso rápido à busca.
+- Cartão de destaque com imagem de fundo e ação de detalhes.
+- Barra inferior flutuante e translúcida, com blur via `expo-blur`, inspirada no conceito Liquid Glass.
+- Ícone do aplicativo será criado do zero em conjunto, na etapa final.
 
-Criar uma experiência iOS para descoberta e acompanhamento de filmes e séries, com catálogo, pesquisa, páginas de detalhes, lista pessoal e reprodução de conteúdo disponibilizado por fontes devidamente autorizadas.
-
-## V1 — Escopo inicial
-
-- Navegação principal por abas.
-- Tela inicial com catálogo.
-- Pesquisa de filmes e séries.
-- Página de detalhes de títulos.
-- Lista pessoal de favoritos com armazenamento local.
-- Tela-base de player com integração preparada para Expo Video.
-- Integração planejada com TMDB para metadados e imagens.
+## Base atual
+- Home com catálogo TMDB e listas de títulos.
+- Busca com debounce.
+- Lista pessoal local via AsyncStorage.
+- Páginas de detalhes e estrutura de player preparadas.
+- Fontes de reprodução dependem de backend próprio e conteúdo autorizado.
 
 ## Tecnologias
-
-- React Native
-- Expo
-- TypeScript
+- React Native / Expo / TypeScript
 - Expo Router
+- Expo Blur
 - Expo Video
 - AsyncStorage
-- TMDB API
+- TMDB para metadados e imagens
 
-## Estrutura planejada
+## Configuração
+1. Instale Node.js LTS.
+2. Copie `.env.example` para `.env`.
+3. Configure `EXPO_PUBLIC_TMDB_API_KEY` com uma chave própria do TMDB.
+4. Execute `npm install` e `npx expo start`.
+5. Para gerar IPA, configure EAS Build e credenciais Apple Developer.
 
-```text
-CineWave/
-├── app/
-│   ├── (tabs)/
-│   │   ├── _layout.tsx
-│   │   ├── index.tsx
-│   │   ├── search.tsx
-│   │   └── my-list.tsx
-│   ├── player/[id].tsx
-│   ├── title/[id].tsx
-│   └── _layout.tsx
-├── src/
-│   ├── api.ts
-│   ├── components.tsx
-│   ├── storage.ts
-│   └── types.ts
-├── app.json
-├── eas.json
-├── package.json
-└── README.md
-```
-
-Esta árvore registra a organização da base V1; a implementação será adicionada e validada por etapas.
+## Limitações e validação
+- O código-fonte foi atualizado, mas o typecheck e testes em dispositivo iOS ainda não foram executados.
+- A barra de navegação usa blur nativo; intensidade e aparência variam por versão do iOS e aparelho.
+- TMDB fornece metadados e imagens, não direitos de reprodução.
+- Não há backend de autenticação, perfis ou streaming pronto.
+- O IPA precisa ser compilado e assinado; o arquivo IPA de referência não é tratado como projeto-fonte editável.
 
 ## Roadmap
-
-### 1. Estrutura e experiência
-- [x] Definir a base React Native + Expo + TypeScript.
-- [x] Preparar navegação, catálogo, busca, lista pessoal, detalhes e player.
-- [ ] Revisar consistência visual e acessibilidade.
-- [ ] Executar typecheck, lint e testes automatizados.
-- [ ] Testar em simulador e dispositivo iOS.
-
-### 2. Catálogo
-- [ ] Integrar dados de filmes e séries de ponta a ponta.
-- [ ] Implementar filtros, gêneros e paginação.
-- [ ] Adicionar temporadas e episódios.
-
-### 3. Conta e sincronização
-- [ ] Definir backend e banco de dados.
-- [ ] Implementar autenticação segura.
-- [ ] Sincronizar lista pessoal e preferências.
-
-### 4. Reprodução
-- [ ] Definir backend de mídia e provedores autorizados.
-- [ ] Implementar reprodução adaptativa, controles e estados de erro.
-- [ ] Adicionar legendas, faixas de áudio e seleção de qualidade conforme disponibilidade.
-- [ ] Validar direitos, segurança e compatibilidade das fontes.
-
-### 5. Qualidade e distribuição
-- [ ] Testes automatizados e de integração.
-- [ ] Revisão de privacidade, segurança e desempenho.
-- [ ] Configurar build iOS e assinatura.
-- [ ] Preparar versão de distribuição.
-
-## Princípios
-- Não incluir nem distribuir conteúdo sem autorização.
-- Não armazenar chaves privadas no aplicativo.
-- Não tratar uma tela de player como prova de reprodução funcional.
-- Registrar como concluída apenas funcionalidade implementada e verificada.
-
-## Estado atual
-
-**V1 — estrutura inicial documentada.** A V1 é o ponto de partida do projeto; ainda não está pronta para produção nem possui IPA validado.
+1. Finalizar estrutura visual e navegação.
+2. Completar catálogo, pesquisa e detalhes.
+3. Implementar contas, perfis e sincronização.
+4. Integrar reprodução com fontes licenciadas.
+5. Testar, corrigir e gerar IPA de distribuição.
+6. Criar o ícone oficial do Kairo.
