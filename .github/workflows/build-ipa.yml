@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - "source/kairo-v04-app.tgz.b64"
-      - ".github/workflows/build-ipa.yml"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +32,14 @@ jobs:
           test -s package.json
           test -s app.json
 
+      - name: Restore JavaScript dependency cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.npm
+          key: ${{ runner.os }}-${{ runner.arch }}-node-${{ hashFiles('package.json') }}
+
       - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
 
@@ -45,9 +52,30 @@ jobs:
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --clean
 
+      - name: Restore CocoaPods cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: ${{ runner.os }}-${{ runner.arch }}-pods-${{ hashFiles('ios/Podfile.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-pods-
+
       - name: Install CocoaPods
         working-directory: ios
         run: pod install
+
+      - name: Restore Xcode compilation cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/Build/Intermediates.noindex
+            build/ModuleCache.noindex
+            build/SDKStatCaches.noindex
+          key: ${{ runner.os }}-${{ runner.arch }}-xcode-kairo-${{ hashFiles('ios/Podfile.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xcode-kairo-${{ hashFiles('ios/Podfile.lock') }}-
 
       - name: Build unsigned iOS app
         shell: bash
@@ -98,9 +126,9 @@ jobs:
           name: Kairo iOS 0.4.0 — IPA para Sideloadly
           body: |
             Build iOS gerada em runner macOS do GitHub Actions.
-            
+
             Este IPA está sem assinatura de desenvolvedor; use Sideloadly com seu próprio Apple ID para assinar e instalar. A instalação depende do suporte do dispositivo e da assinatura feita pelo usuário.
-            
+
             O catálogo TMDB precisa de EXPO_PUBLIC_TMDB_API_KEY configurada antes da compilação para exibir títulos reais. Esta build não inclui backend de streaming.
           files: Kairo-0.4.0-unsigned.ipa
         env:
