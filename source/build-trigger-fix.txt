@@ -1,0 +1,1 @@
+Trigger a fresh Kairo iOS build after pinning expo-router's query-string dependency.
