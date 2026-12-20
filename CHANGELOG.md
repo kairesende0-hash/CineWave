@@ -1,16 +1,19 @@
 # Changelog
 
-Todas as mudanças relevantes do CineWave serão registradas neste arquivo.
+## [0.2.0] — 2026-12-20
 
-## [1.0.0] — 2026-12-20
-
-### Adicionado
-- Documentação inicial do projeto.
-- Definição da arquitetura-base para iOS com React Native, Expo e TypeScript.
-- Registro do escopo inicial: navegação, catálogo, pesquisa, detalhes, lista pessoal e estrutura de player.
-- Roadmap para catálogo, backend, conta, reprodução e distribuição.
+### Alterado
+- Nome do aplicativo atualizado de CineWave para Kairo.
+- Cabeçalho redesenhado com marca Kairo e atalho de busca.
+- Home atualizada com destaque cinematográfico, texto editorial e botão de detalhes.
+- Busca e lista pessoal ajustadas ao novo sistema visual.
+- Barra inferior refeita como superfície flutuante translúcida com blur via expo-blur.
+- Chaves locais de favoritos e histórico renomeadas para o namespace Kairo.
 
 ### Observações
-- Esta versão representa a estrutura inicial do projeto, não uma versão pronta para produção.
-- Backend, autenticação real e integração com fontes autorizadas de mídia ainda não foram implementados.
-- Build, testes em iOS e IPA ainda não foram validados.
+- Esta é uma atualização do código-fonte; não foi gerado nem validado um IPA.
+- Typecheck e testes em dispositivo iOS ainda pendentes.
+- O ícone oficial permanece intencionalmente para a última etapa.
+
+## [1.0.0] — 2026-12-20
+- Documentação inicial do projeto e roadmap.
