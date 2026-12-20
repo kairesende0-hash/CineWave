@@ -1,24 +1,26 @@
 # Changelog
 
-## [0.3.0] — 2026-12-20
+## [0.4.0] — 2026-12-20
 
-### Adicionado
-- Página de detalhes redesenhada no estilo escuro/cinematográfico Kairo.
-- Metadados: ano, avaliação, duração, gêneros e tipo de conteúdo.
-- Ação de favoritar disponível no topo e junto às ações principais.
-- Lista expansível de temporadas e episódios para séries.
-- Consulta de detalhes de temporada pela API TMDB.
-- Atalho para trailer no YouTube quando disponível.
-- Estados de carregamento e erro na tela de detalhes.
+### Preparação de build e correções
+- Corrigidos pesos de fonte fora do conjunto tipado do React Native.
+- Corrigida referência de estilo inexistente na tela de detalhes.
+- Atualizada versão do app para 0.4.0 e build number iOS para 4.
+- Configurados perfis EAS preview (distribuição interna) e production.
+- Adicionado .gitignore para impedir envio de .env, certificados e credenciais.
+- Adicionado guia BUILD-IOS.md com os passos para configurar Expo, registrar iPhone e gerar IPA de teste.
 
 ### Validação
-- Código-fonte atualizado no pacote ZIP entregue nesta etapa.
-- Typecheck e build não foram concluídos porque as dependências npm não estavam instaladas; a tentativa de instalação excedeu o tempo disponível.
-- Nenhum IPA foi gerado ou testado nesta versão.
-- A reprodução real continua dependendo de fontes licenciadas configuradas no backend.
+- JSON de package.json, app.json, eas.json e tsconfig.json: válido.
+- Sintaxe dos 11 arquivos TypeScript/TSX: aprovada por transpilação.
+- Typecheck completo, Expo Doctor e build iOS: pendentes; as dependências npm não puderam ser baixadas neste ambiente.
+- Nenhum IPA foi gerado nesta versão.
+
+## [0.3.0] — 2026-12-20
+- Página de detalhes, sinopse, trailer, temporadas e episódios.
 
 ## [0.2.0] — 2026-12-20
-- Identidade Kairo e direção visual escura com barra translúcida.
+- Identidade Kairo e primeira direção visual Liquid Glass.
 
 ## [1.0.0] — 2026-12-20
-- Documentação inicial do projeto e roadmap.
+- Documentação inicial do projeto.
