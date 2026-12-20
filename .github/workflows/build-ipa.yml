@@ -1,0 +1,108 @@
+name: Build unsigned Kairo IPA for Sideloadly
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "source/kairo-v04-app.tgz.b64"
+      - ".github/workflows/build-ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Restore Kairo source snapshot
+        shell: bash
+        run: |
+          test -s source/kairo-v04-app.tgz.b64
+          base64 -D source/kairo-v04-app.tgz.b64 > /tmp/kairo-v04-app.tgz
+          tar -xzf /tmp/kairo-v04-app.tgz -C "$GITHUB_WORKSPACE"
+          test -s package.json
+          test -s app.json
+
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Expo configuration check
+        run: npx expo config --type public
+
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Install CocoaPods
+        working-directory: ios
+        run: pod install
+
+      - name: Build unsigned iOS app
+        shell: bash
+        run: |
+          set -o pipefail
+          WORKSPACE="$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          if [ -z "$WORKSPACE" ]; then
+            echo "Expo workspace was not generated" >&2
+            exit 1
+          fi
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme Kairo \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$GITHUB_WORKSPACE/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | tee "$GITHUB_WORKSPACE/xcodebuild.log"
+          APP_PATH="$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)"
+          if [ -z "$APP_PATH" ]; then
+            echo "Kairo.app was not produced" >&2
+            exit 1
+          fi
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload Kairo-0.4.0-unsigned.ipa
+          unzip -t Kairo-0.4.0-unsigned.ipa
+
+      - name: Upload IPA artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kairo-iOS-0.4.0-unsigned
+          path: |
+            Kairo-0.4.0-unsigned.ipa
+            xcodebuild.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish IPA release asset
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kairo-v0.4.0-unsigned
+          name: Kairo iOS 0.4.0 — IPA para Sideloadly
+          body: |
+            Build iOS gerada em runner macOS do GitHub Actions.
+            
+            Este IPA está sem assinatura de desenvolvedor; use Sideloadly com seu próprio Apple ID para assinar e instalar. A instalação depende do suporte do dispositivo e da assinatura feita pelo usuário.
+            
+            O catálogo TMDB precisa de EXPO_PUBLIC_TMDB_API_KEY configurada antes da compilação para exibir títulos reais. Esta build não inclui backend de streaming.
+          files: Kairo-0.4.0-unsigned.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
