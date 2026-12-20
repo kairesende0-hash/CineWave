@@ -1,26 +1,30 @@
 # Kairo — aplicativo iOS
 
-Projeto independente de entretenimento para iOS, construído com React Native, Expo e TypeScript.
+Aplicativo independente de entretenimento para iOS, feito com React Native, Expo e TypeScript.
 
-## Direção visual
+## Identidade visual
 - Interface escura e cinematográfica.
-- Cabeçalho minimalista com marca Kairo e acesso à busca.
-- Destaque com imagem grande.
+- Cabeçalho minimalista com acesso à busca.
 - Barra inferior flutuante translúcida, inspirada no Liquid Glass.
 - Ícone oficial será criado em conjunto na etapa final.
 
-## Funcionalidades em desenvolvimento
+## Funcionalidades na base V0.4
 - Catálogo e busca via TMDB (metadados e imagens).
-- Detalhes de filmes e séries.
+- Página de detalhes, sinopse, avaliação e trailer.
 - Temporadas e episódios para séries.
 - Lista pessoal local.
-- Player preparado para fontes de mídia autorizadas.
+- Player preparado para fontes fornecidas por backend próprio e autorizado.
 
-## Configuração
-1. Instale Node.js LTS.
-2. Copie `.env.example` para `.env`.
-3. Configure `EXPO_PUBLIC_TMDB_API_KEY` com sua própria chave TMDB.
-4. Execute `npm install` e `npx expo start`.
+## Preparação de build iOS
+Consulte [BUILD-IOS.md](./BUILD-IOS.md) para as etapas no Windows, verificação, vinculação ao Expo, registro do iPhone e geração de IPA Ad Hoc.
 
-## Estado
-V0.3 — página de detalhes ampliada com metadados, sinopse, favoritos, trailer e temporadas/episódios. Ainda não houve typecheck, build iOS nem teste em iPhone. O IPA precisa ser compilado e assinado separadamente.
+## Estado V0.4
+- Corrigidos pesos de fonte fora do conjunto tipado do React Native.
+- Corrigida referência de estilo inexistente na página de detalhes.
+- Configurados perfis EAS para preview interno e produção.
+- JSONs e sintaxe TS/TSX passaram em verificações estáticas.
+- Typecheck integral, Expo Doctor, bundle iOS e IPA ainda pendentes: as dependências npm não puderam ser baixadas neste ambiente, e são necessárias autenticação Expo e credenciais Apple para assinatura.
+- O código-fonte completo desta versão está no pacote ZIP entregue nesta etapa; a sincronização de todos os arquivos de implementação para o repositório GitHub ainda precisa ser concluída.
+
+## Direitos e segurança
+TMDB fornece metadados e imagens, não direitos de reprodução. O backend deve fornecer apenas fontes legalmente autorizadas. Não coloque segredos privados ou credenciais no app/repositório.
