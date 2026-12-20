@@ -1,0 +1,1 @@
+Retry after correcting Apple macOS base64 CLI argument syntax.
