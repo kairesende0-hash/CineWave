@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           test -s source/kairo-v04-app.tgz.b64
-          base64 -D source/kairo-v04-app.tgz.b64 > /tmp/kairo-v04-app.tgz
+          base64 -D -i source/kairo-v04-app.tgz.b64 -o /tmp/kairo-v04-app.tgz
           tar -xzf /tmp/kairo-v04-app.tgz -C "$GITHUB_WORKSPACE"
           test -s package.json
           test -s app.json
